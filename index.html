@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能学习小助手</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>智能学习小助手</h1>
+            </div>
+            <div class="user-info">
+                <span>欢迎，同学！</span>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- 作业管理区域 -->
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-tasks"></i> 作业管理</h2>
+                </div>
+                <form id="assignment-form" class="assignment-form">
+                    <input type="text" id="assignment-title" placeholder="作业标题" required>
+                    <textarea id="assignment-desc" placeholder="作业描述" rows="3"></textarea>
+                    <input type="datetime-local" id="assignment-deadline" required>
+                    <select id="assignment-course" required>
+                        <option value="">选择课程</option>
+                        <option value="数据结构基础">数据结构基础</option>
+                        <option value="概率论与数理统计">概率论与数理统计</option>
+                        <option value="人工智能导论">人工智能导论</option>
+                        <option value="电路与电子技术基础">电路与电子技术基础</option>
+                        <option value="大学英语">大学英语</option>
+                        <option value="马克思主义基本原理">马克思主义基本原理</option>
+                        <option value="其他">其他（请在描述中注明）</option>
+                    </select>
+                    <button type="submit" id="publish-btn">
+                        <i class="fas fa-paper-plane"></i> 发布作业
+                    </button>
+                </form>
+                <div class="assignments-list" id="assignments-list">
+                    <div class="empty-state">
+                        <i class="fas fa-clipboard-list"></i>
+                        <p>暂无作业，发布第一个作业吧！</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI问答区域 -->
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-robot"></i> AI学习助手</h2>
+                </div>
+                <div class="ai-chat">
+                    <div class="chat-input">
+                        <input type="text" id="question-input" placeholder="输入你的学习问题...">
+                        <button id="ask-btn">
+                            <i class="fas fa-paper-plane"></i> 提问
+                        </button>
+                    </div>
+                    <div id="answer-area" class="answer-area">
+                        <div class="welcome-message">
+                            <i class="fas fa-lightbulb"></i>
+                            <h3>欢迎使用AI学习助手！</h3>
+                            <p>我可以帮你解答学习问题、解释概念、提供学习建议等</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 学习资料区域 -->
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-folder-open"></i> 学习资料</h2>
+                </div>
+                <div class="file-upload-area" id="file-upload">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>点击或拖放文件到此处上传</p>
+                    <span>支持 PDF, Word, PPT, 图片等格式</span>
+                </div>
+                <div class="files-list" id="files-list">
+                    <div class="empty-state">
+                        <i class="fas fa-file"></i>
+                        <p>暂无学习资料</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 提醒区域 -->
+            <div class="card">
+                <div class="card-header">
+                    <h2><i class="fas fa-bell"></i> 作业提醒</h2>
+                </div>
+                <div class="reminders-list" id="reminders-list">
+                    <div class="empty-state">
+                        <i class="fas fa-check-circle"></i>
+                        <p>暂无即将到期的作业</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
